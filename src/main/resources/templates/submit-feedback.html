@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Submit Feedback - Assignment Service</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <!-- Back to Dashboard Button -->
+                <div class="mb-4">
+                    <a th:href="@{/dashboard}" class="btn btn-outline-primary btn-back-to-dashboard">
+                        <i class="bi bi-arrow-left me-2"></i>Back to Dashboard
+                    </a>
+                </div>
+
+                <!-- Main Feedback Section -->
+                <div class="row g-4">
+                    <!-- Left Column: Feedback Form -->
+                    <div class="col-lg-7">
+                        <div class="card shadow-lg border-0 feedback-card">
+                            <div class="card-header bg-gradient-primary text-white py-4">
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-chat-left-text display-6 me-3 icon-bounce"></i>
+                                    <div>
+                                        <h3 class="mb-1">We Value Your Opinion</h3>
+                                        <p class="mb-0 opacity-75">How would you rate your overall experience?</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card-body p-5">
+                                <!-- Success Message -->
+                                <div th:if="${success}" class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+                                    <i class="bi bi-check-circle-fill me-2"></i>
+                                    <span th:text="${success}"></span>
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                </div>
+
+                                <form th:action="@{/feedback/submit}" method="post" th:object="${feedback}" class="needs-validation" novalidate>
+                                    <!-- Rating Section -->
+                                    <div class="mb-5">
+                                        <label class="form-label fw-bold fs-5 text-dark mb-4">
+                                            <i class="bi bi-star-fill text-warning me-2 icon-pulse"></i>Rate Your Experience *
+                                        </label>
+                                        <div class="rating-container text-center">
+                                            <div class="d-flex justify-content-center mb-3">
+                                                <div class="star-rating">
+                                                    <input type="radio" id="star5" name="rating" value="5" th:field="*{rating}">
+                                                    <label for="star5" title="Excellent">
+                                                        <i class="bi bi-star-fill"></i>
+                                                    </label>
+                                                    <input type="radio" id="star4" name="rating" value="4" th:field="*{rating}">
+                                                    <label for="star4" title="Very Good">
+                                                        <i class="bi bi-star-fill"></i>
+                                                    </label>
+                                                    <input type="radio" id="star3" name="rating" value="3" th:field="*{rating}">
+                                                    <label for="star3" title="Good">
+                                                        <i class="bi bi-star-fill"></i>
+                                                    </label>
+                                                    <input type="radio" id="star2" name="rating" value="2" th:field="*{rating}">
+                                                    <label for="star2" title="Fair">
+                                                        <i class="bi bi-star-fill"></i>
+                                                    </label>
+                                                    <input type="radio" id="star1" name="rating" value="1" th:field="*{rating}">
+                                                    <label for="star1" title="Poor">
+                                                        <i class="bi bi-star-fill"></i>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <p class="text-muted mb-0">Select your rating from 1 (Poor) to 5 (Excellent)</p>
+                                        </div>
+                                        <div th:if="${#fields.hasErrors('rating')}" class="text-danger mt-3 text-center">
+                                            <i class="bi bi-exclamation-triangle me-1"></i>
+                                            <small th:errors="*{rating}"></small>
+                                        </div>
+                                    </div>
+
+                                    <!-- Message Section -->
+                                    <div class="mb-4">
+                                        <label class="form-label fw-bold fs-5 text-dark mb-3">
+                                            <i class="bi bi-pencil-square text-info me-2"></i>Kindly take a moment to tell us what you think *
+                                        </label>
+                                        <div class="form-floating">
+                                            <textarea class="form-control feedback-textarea" id="message"
+                                                      th:field="*{message}" placeholder="Share your thoughts..."
+                                                      style="height: 150px" required maxlength="500"></textarea>
+                                            <label for="message">Share your feedback in detail...</label>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-center mt-2">
+                                            <div th:if="${#fields.hasErrors('message')}" class="text-danger">
+                                                <i class="bi bi-exclamation-triangle me-1"></i>
+                                                <small th:errors="*{message}"></small>
+                                            </div>
+                                            <small class="text-muted text-counter">0/500 characters</small>
+                                        </div>
+                                    </div>
+
+                                    <!-- Submit Button -->
+                                    <div class="text-center mt-5">
+                                        <button type="submit" class="btn btn-primary btn-lg px-5 py-3 submit-feedback-btn">
+                                            <i class="bi bi-send-check me-2"></i>Share My Feedback
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Feedback Guidelines -->
+                        <div class="card mt-4 border-0 shadow-sm guidelines-card">
+                            <div class="card-header bg-light py-3">
+                                <h5 class="mb-0">
+                                    <i class="bi bi-lightbulb text-warning me-2 icon-glow"></i>Feedback Guidelines
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <div class="guideline-item">
+                                            <div class="guideline-icon">
+                                                <i class="bi bi-check-circle-fill text-success"></i>
+                                            </div>
+                                            <div class="guideline-content">
+                                                <h6 class="guideline-title">Be Specific</h6>
+                                                <p class="guideline-text">Mention specific features or services you liked or want improved</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="guideline-item">
+                                            <div class="guideline-icon">
+                                                <i class="bi bi-clock-fill text-info"></i>
+                                            </div>
+                                            <div class="guideline-content">
+                                                <h6 class="guideline-title">Recent Experience</h6>
+                                                <p class="guideline-text">Share feedback based on your most recent experience</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="guideline-item">
+                                            <div class="guideline-icon">
+                                                <i class="bi bi-heart-fill text-danger icon-beat"></i>
+                                            </div>
+                                            <div class="guideline-content">
+                                                <h6 class="guideline-title">Constructive Feedback</h6>
+                                                <p class="guideline-text">Focus on how we can improve rather than just criticism</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="guideline-item">
+                                            <div class="guideline-icon">
+                                                <i class="bi bi-patch-check-fill text-primary"></i>
+                                            </div>
+                                            <div class="guideline-content">
+                                                <h6 class="guideline-title">Be Honest</h6>
+                                                <p class="guideline-text">Your genuine opinion helps us serve you better</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Past Feedbacks -->
+                    <div class="col-lg-5">
+                        <div class="card shadow-lg border-0 past-feedbacks-card">
+                            <div class="card-header bg-gradient-info text-white py-4">
+                                <h4 class="mb-0">
+                                    <i class="bi bi-chat-dots me-2"></i>Recent Feedbacks
+                                </h4>
+                            </div>
+                            <div class="card-body p-4">
+                                <div th:if="${pastFeedbacks != null and !pastFeedbacks.empty}">
+                                    <div th:each="feedback, iterStat : ${pastFeedbacks}"
+                                         th:classappend="'feedback-item-' + ${iterStat.index}">
+                                        <div class="feedback-item mb-3">
+                                            <div class="feedback-header d-flex justify-content-between align-items-start">
+                                                <div class="d-flex align-items-center">
+                                                    <div class="user-avatar">
+                                                        <i class="bi bi-person-circle"></i>
+                                                    </div>
+                                                    <div>
+                                                        <h6 class="mb-1" th:text="${feedback.user.fullName}">User Name</h6>
+                                                        <small class="text-muted" th:text="${#temporals.format(feedback.createdAt, 'MMM dd, yyyy')}">Date</small>
+                                                    </div>
+                                                </div>
+                                                <div class="rating-badge">
+                                                    <span class="badge bg-warning text-dark">
+                                                        <i class="bi bi-star-fill me-1"></i>
+                                                        <span th:text="${feedback.rating}">5</span>/5
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="feedback-content mt-3">
+                                                <p class="mb-0" th:text="${feedback.message}">Feedback message content goes here...</p>
+                                            </div>
+                                            <div class="feedback-footer mt-3">
+                                                <small class="text-muted">
+                                                    <i class="bi bi-clock me-1"></i>
+                                                    <span th:text="${#temporals.format(feedback.createdAt, 'hh:mm a')}">Time</span>
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- View All Button -->
+                                    <div class="text-center mt-4">
+                                        <a th:href="@{/feedback/all}" class="btn btn-outline-primary view-all-btn">
+                                            <i class="bi bi-eye me-2"></i>View All Feedbacks
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div th:if="${pastFeedbacks == null or pastFeedbacks.empty}" class="text-center py-5">
+                                    <i class="bi bi-chat-left-dots display-1 text-muted opacity-25"></i>
+                                    <p class="text-muted mt-3">No feedbacks yet. Be the first to share!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* General Styles */
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+        }
+
+        /* Back to Dashboard Button */
+        .btn-back-to-dashboard {
+            border-radius: 12px;
+            padding: 12px 25px;
+            font-weight: 700;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid #667eea;
+            background: white;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-back-to-dashboard::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: left 0.4s ease;
+            z-index: -1;
+        }
+
+        .btn-back-to-dashboard:hover::before {
+            left: 0;
+        }
+
+        .btn-back-to-dashboard:hover {
+            color: white;
+            border-color: #667eea;
+            transform: translateX(-8px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Feedback Card */
+        .feedback-card {
+            border-radius: 25px;
+            overflow: hidden;
+            border: none;
+            animation: fadeInUp 0.6s ease-out;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+        }
+
+        .feedback-card:hover {
+            box-shadow: 0 15px 50px rgba(0,0,0,0.18);
+        }
+
+        .bg-gradient-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bg-gradient-primary::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .bg-gradient-info {
+            background: linear-gradient(135deg, #36b9cc 0%, #258391 100%) !important;
+        }
+
+        /* Animated Icons */
+        .icon-bounce {
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .icon-pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .icon-glow {
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 3px #ffc107); }
+            50% { filter: drop-shadow(0 0 10px #ffc107); }
+        }
+
+        .icon-beat {
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.05); }
+        }
+
+        /* Star Rating */
+        .star-rating {
+            display: inline-block;
+            font-size: 0;
+            direction: rtl;
+        }
+
+        .star-rating input {
+            display: none;
+        }
+
+        .star-rating label {
+            font-size: 3rem;
+            color: #ddd;
+            padding: 0 8px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-block;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.1));
+        }
+
+        .star-rating label:hover,
+        .star-rating label:hover ~ label {
+            color: #ffc107 !important;
+            transform: scale(1.2) rotate(15deg);
+        }
+
+        .star-rating input:checked ~ label {
+            color: #ffc107 !important;
+            animation: starPop 0.5s ease;
+        }
+
+        @keyframes starPop {
+            0% { transform: scale(0.5); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+
+        /* Feedback Textarea */
+        .feedback-textarea {
+            border-radius: 15px;
+            border: 3px solid #e3e6f0;
+            transition: all 0.4s ease;
+            resize: none;
+            font-size: 1.05rem;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fc 100%);
+        }
+
+        .feedback-textarea:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.3rem rgba(102, 126, 234, 0.25);
+            background: white;
+            transform: scale(1.01);
+        }
+
+        /* Submit Button */
+        .submit-feedback-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 20px;
+            font-weight: 800;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            min-width: 250px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-feedback-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .submit-feedback-btn:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .submit-feedback-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+        }
+
+        .submit-feedback-btn:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        /* Guidelines Card */
+        .guidelines-card {
+            border-radius: 20px;
+            animation: fadeInUp 0.8s ease-out;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .guidelines-card .card-header {
+            background: linear-gradient(135deg, #f8f9fc 0%, #e9ecef 100%);
+            border-bottom: 3px solid #e3e6f0;
+        }
+
+        .guideline-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 20px;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fc 100%);
+            border-radius: 15px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-bottom: 10px;
+            border: 2px solid transparent;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .guideline-item:hover {
+            background: white;
+            transform: translateX(10px) scale(1.02);
+            border-color: #667eea;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.15);
+        }
+
+        .guideline-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .guideline-item:hover .guideline-icon {
+            transform: rotate(360deg) scale(1.2);
+        }
+
+        .guideline-content {
+            flex: 1;
+        }
+
+        .guideline-title {
+            font-weight: 800;
+            color: #2c2f48;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .guideline-text {
+            color: #6c757d;
+            margin: 0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Past Feedbacks Card */
+        .past-feedbacks-card {
+            border-radius: 25px;
+            overflow: hidden;
+            border: none;
+            animation: fadeInRight 0.8s ease-out;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+            position: sticky;
+            top: 20px;
+        }
+
+        /* Feedback Items */
+        .feedback-item {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fc 100%);
+            padding: 20px;
+            border-radius: 15px;
+            transition: all 0.4s ease;
+            border: 2px solid #e9ecef;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feedback-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .feedback-item:hover::before {
+            transform: scaleY(1);
+        }
+
+        .feedback-item:hover {
+            background: white;
+            border-color: #667eea;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.15);
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin-right: 15px;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .rating-badge .badge {
+            font-size: 0.9rem;
+            padding: 0.6rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            box-shadow: 0 3px 10px rgba(255, 193, 7, 0.3);
+        }
+
+        .feedback-content {
+            color: #5a5c69;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .feedback-footer {
+            border-top: 1px solid #e9ecef;
+            padding-top: 10px;
+        }
+
+        /* View All Button */
+        .view-all-btn {
+            border: 2px solid #667eea;
+            color: #667eea;
+            border-radius: 12px;
+            padding: 12px 30px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .view-all-btn:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Alert Styling */
+        .alert-success {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border: none;
+            border-left: 5px solid #28a745;
+            border-radius: 12px;
+            animation: slideInDown 0.5s ease-out;
+        }
+
+        /* Character Counter */
+        .text-counter {
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .text-counter.text-warning {
+            color: #ffc107 !important;
+            font-weight: 700;
+        }
+
+        .text-counter.text-danger {
+            color: #dc3545 !important;
+            font-weight: 700;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Staggered Animation for Feedback Items */
+        .feedback-item-0 { animation: fadeInUp 0.6s ease-out 0.1s backwards; }
+        .feedback-item-1 { animation: fadeInUp 0.6s ease-out 0.2s backwards; }
+        .feedback-item-2 { animation: fadeInUp 0.6s ease-out 0.3s backwards; }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .past-feedbacks-card {
+                position: relative;
+                top: 0;
+                margin-top: 2rem;
+            }
+
+            .star-rating label {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .card-body {
+                padding: 2rem !important;
+            }
+
+            .feedback-card,
+            .past-feedbacks-card,
+            .guidelines-card {
+                border-radius: 15px;
+            }
+
+            .star-rating label {
+                font-size: 2rem;
+                padding: 0 5px;
+            }
+
+            .submit-feedback-btn {
+                width: 100%;
+                min-width: unset;
+            }
+
+            .guideline-item {
+                flex-direction: column;
+                text-align: center;
+                padding: 15px;
+            }
+
+            .guideline-icon {
+                margin-bottom: 10px;
+            }
+
+            .user-avatar {
+                width: 40px;
+                height: 40px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Character counter
+            const textarea = document.getElementById('message');
+            const counter = document.querySelector('.text-counter');
+
+            if (textarea && counter) {
+                textarea.addEventListener('input', function() {
+                    const length = this.value.length;
+                    counter.textContent = length + '/500 characters';
+
+                    counter.classList.remove('text-warning', 'text-danger');
+
+                    if (length > 450 && length <= 500) {
+                        counter.classList.add('text-warning');
+                    } else if (length > 500) {
+                        counter.classList.add('text-danger');
+                    }
+                });
+
+                // Trigger initial count
+                textarea.dispatchEvent(new Event('input'));
+            }
+
+            // Star rating interactive effects
+            const starLabels = document.querySelectorAll('.star-rating label');
+            const starInputs = document.querySelectorAll('.star-rating input');
+
+            starLabels.forEach(label => {
+                label.addEventListener('mouseenter', function() {
+                    const rating = this.getAttribute('for').replace('star', '');
+                    highlightStars(parseInt(rating));
+                });
+
+                label.addEventListener('click', function() {
+                    const rating = this.getAttribute('for').replace('star', '');
+                    this.style.animation = 'starPop 0.5s ease';
+                    setTimeout(() => {
+                        this.style.animation = '';
+                    }, 500);
+                });
+            });
+
+            // Reset stars on mouse leave
+            document.querySelector('.star-rating').addEventListener('mouseleave', function() {
+                const checkedStar = document.querySelector('.star-rating input:checked');
+                if (checkedStar) {
+                    const rating = checkedStar.value;
+                    highlightStars(parseInt(rating));
+                } else {
+                    resetStars();
+                }
+            });
+
+            function highlightStars(rating) {
+                starLabels.forEach((label, index) => {
+                    const starValue = 5 - index;
+                    if (starValue <= rating) {
+                        label.style.color = '#ffc107';
+                    } else {
+                        label.style.color = '#ddd';
+                    }
+                });
+            }
+
+            function resetStars() {
+                starLabels.forEach(label => {
+                    label.style.color = '#ddd';
+                });
+            }
+
+            // Initialize star colors based on checked input
+            const checkedStar = document.querySelector('.star-rating input:checked');
+            if (checkedStar) {
+                highlightStars(parseInt(checkedStar.value));
+            }
+
+            // Form submission loading state
+            const form = document.querySelector('form');
+            const submitBtn = document.querySelector('.submit-feedback-btn');
+
+            if (form && submitBtn) {
+                form.addEventListener('submit', function(e) {
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Submitting...';
+                });
+            }
+
+            // Add floating animation to cards
+            const cards = document.querySelectorAll('.feedback-card, .guidelines-card, .past-feedbacks-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = (index * 0.2) + 's';
+            });
+        });
+    </script>
+</div>
+</body>
+</html>

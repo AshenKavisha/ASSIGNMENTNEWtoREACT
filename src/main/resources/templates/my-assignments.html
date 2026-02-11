@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Assignments</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .assignment-card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid;
+        }
+
+        .assignment-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .status-delivered {
+            border-left-color: #17a2b8;
+        }
+
+        .status-completed {
+            border-left-color: #28a745;
+        }
+
+        .status-in-progress {
+            border-left-color: #ffc107;
+        }
+
+        .status-pending {
+            border-left-color: #6c757d;
+        }
+
+        .status-approved {
+            border-left-color: #28a745;
+        }
+
+        .status-rejected {
+            border-left-color: #dc3545;
+        }
+
+        .revision-badge {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .revision-counter {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        .modal-content {
+            border-radius: 15px;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .btn-revision {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-revision:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(240, 147, 251, 0.4);
+            color: white;
+        }
+
+        .revision-history {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .revision-item {
+            padding: 0.75rem;
+            border-left: 3px solid #667eea;
+            background: white;
+            margin-bottom: 0.75rem;
+            border-radius: 5px;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+
+        .approval-section {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            border: 2px solid #e9ecef;
+        }
+
+        .approval-badge {
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .approved-badge {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            color: #155724;
+            border: 2px solid #28a745;
+        }
+
+        .not-approved-badge {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            color: #721c24;
+            border: 2px solid #dc3545;
+        }
+
+        .pending-approval-badge {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffe5b4 100%);
+            color: #856404;
+            border: 2px solid #ffc107;
+        }
+
+        .payment-section {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-left: 5px solid #28a745;
+            padding: 1.25rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+
+        .payment-btn {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%) !important;
+            border: none !important;
+            color: white !important;
+            font-weight: 700 !important;
+            padding: 0.75rem 2rem !important;
+            border-radius: 10px !important;
+            box-shadow: 0 5px 20px rgba(40, 167, 69, 0.3) !important;
+            transition: all 0.3s ease !important;
+            text-decoration: none !important;
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+        }
+
+        .payment-btn:hover {
+            transform: translateY(-3px) !important;
+            box-shadow: 0 8px 25px rgba(40, 167, 69, 0.4) !important;
+        }
+
+        .payment-status {
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .payment-completed {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            color: #155724;
+        }
+
+        .payment-pending {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            color: #856404;
+        }
+
+        .price-display {
+            background: linear-gradient(135deg, #fff9e6 0%, #ffe5b4 100%);
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        .price-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ff9800;
+        }
+
+        .rejection-notice {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            color: #721c24;
+        }
+
+        .paid-badge {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border: 2px solid #28a745;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+<!-- Navigation Bar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <i class="bi bi-journal-check"></i> Assignment Service
+        </a>
+        <div class="navbar-nav ms-auto">
+            <a class="btn btn-outline-light btn-sm me-2" th:href="@{/dashboard}">
+                <i class="bi bi-speedometer2"></i> Dashboard
+            </a>
+            <a class="btn btn-outline-light btn-sm" th:href="@{/logout}">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1><i class="bi bi-list-task me-2"></i>My Assignments</h1>
+        <p class="lead mb-0">Track your assignments, check approval status, and complete payments</p>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <div th:if="${success}" class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle me-2"></i><span th:text="${success}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle me-2"></i><span th:text="${error}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <!-- Assignments List -->
+    <div th:if="${assignments != null and !assignments.empty}">
+        <div th:each="assignment : ${assignments}">
+            <div class="card assignment-card"
+                 th:classappend="${assignment.status.name() == 'DELIVERED'} ? 'status-delivered' :
+                                    (${assignment.status.name() == 'COMPLETED'} ? 'status-completed' :
+                                    (${assignment.status.name() == 'IN_PROGRESS'} ? 'status-in-progress' :
+                                    (${assignment.status.name() == 'APPROVED'} ? 'status-approved' :
+                                    (${assignment.status.name() == 'REJECTED'} ? 'status-rejected' : 'status-pending'))))">
+                <div class="card-body">
+                    <div class="row">
+                        <!-- Assignment Details -->
+                        <div class="col-md-8">
+                            <h4 class="card-title mb-3">
+                                <i class="bi bi-file-earmark-text me-2"></i>
+                                <span th:text="${assignment.title}"></span>
+                            </h4>
+
+                            <div class="mb-2">
+                                <span th:if="${assignment.type.name()} == 'IT'" class="badge bg-primary">
+                                    <i class="bi bi-laptop me-1"></i>IT Assignment
+                                </span>
+                                <span th:if="${assignment.type.name()} == 'QUANTITY_SURVEYING'" class="badge bg-success">
+                                    <i class="bi bi-calculator me-1"></i>QS Assignment
+                                </span>
+
+                                <!-- Status Badge -->
+                                <span th:if="${assignment.status.name() == 'PENDING'}" class="badge bg-secondary ms-2">
+                                    <i class="bi bi-clock"></i> PENDING
+                                </span>
+                                <span th:if="${assignment.status.name() == 'APPROVED'}" class="badge bg-success ms-2">
+                                    <i class="bi bi-check-circle"></i> APPROVED
+                                </span>
+                                <span th:if="${assignment.status.name() == 'REJECTED'}" class="badge bg-danger ms-2">
+                                    <i class="bi bi-x-circle"></i> REJECTED
+                                </span>
+                                <span th:if="${assignment.status.name() == 'DELIVERED'}" class="badge bg-info ms-2">
+                                    <i class="bi bi-send-check"></i> DELIVERED
+                                </span>
+                                <span th:if="${assignment.status.name() == 'COMPLETED'}" class="badge bg-success ms-2">
+                                    <i class="bi bi-check-circle"></i> COMPLETED
+                                </span>
+                                <span th:if="${assignment.status.name() == 'IN_PROGRESS'}" class="badge bg-warning ms-2">
+                                    <i class="bi bi-gear"></i> IN PROGRESS
+                                </span>
+                                <span th:if="${assignment.status.name() == 'REVISION_REQUESTED'}" class="badge revision-badge ms-2">
+                                    <i class="bi bi-arrow-repeat"></i> REVISION REQUESTED
+                                </span>
+                            </div>
+
+                            <p class="text-muted mb-2">
+                                <strong>Subject:</strong> <span th:text="${assignment.subject}"></span>
+                            </p>
+                            <p class="text-muted mb-2">
+                                <strong>Submitted:</strong> <span th:text="${#temporals.format(assignment.createdAt, 'MMM dd, yyyy HH:mm')}"></span>
+                            </p>
+                            <p class="text-muted mb-0" th:if="${assignment.deadline != null}">
+                                <strong>Deadline:</strong> <span th:text="${assignment.deadline}"></span>
+                            </p>
+
+                            <!-- Price Display -->
+                            <div th:if="${assignment.price != null}" class="price-display">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span><strong>Assignment Fee:</strong></span>
+                                    <span class="price-value">
+                                        <span th:text="${assignment.payment?.currency?.symbol ?: 'Rs.'}">Rs.</span>
+                                        <span th:text="${#numbers.formatDecimal(assignment.price, 1, 2)}">0.00</span>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Approval Status Section -->
+                            <div class="approval-section">
+                                <h6 class="mb-3"><i class="bi bi-shield-check me-2"></i>Approval Status</h6>
+
+                                <!-- PENDING -->
+                                <div th:if="${assignment.status.name() == 'PENDING'}">
+                                    <span class="approval-badge pending-approval-badge">
+                                        <i class="bi bi-hourglass-split me-2"></i>Awaiting Admin Review
+                                    </span>
+                                    <p class="text-muted mt-2 mb-0">
+                                        <small>Your assignment is being reviewed by our admin team.</small>
+                                    </p>
+                                </div>
+
+                                <!-- APPROVED -->
+                                <div th:if="${assignment.status.name() == 'APPROVED' or
+                                             assignment.status.name() == 'IN_PROGRESS' or
+                                             assignment.status.name() == 'DELIVERED' or
+                                             assignment.status.name() == 'COMPLETED'}">
+                                    <span class="approval-badge approved-badge">
+                                        <i class="bi bi-patch-check-fill me-2"></i>Approved by Admin
+                                    </span>
+                                    <p class="text-success mt-2 mb-0">
+                                        <small><i class="bi bi-check-circle me-1"></i>Your assignment has been approved and is ready for processing.</small>
+                                    </p>
+                                </div>
+
+                                <!-- REJECTED -->
+                                <div th:if="${assignment.status.name() == 'REJECTED'}">
+                                    <span class="approval-badge not-approved-badge">
+                                        <i class="bi bi-x-circle-fill me-2"></i>Not Approved
+                                    </span>
+                                    <p class="text-danger mt-2 mb-0">
+                                        <small><i class="bi bi-exclamation-triangle me-1"></i>Your assignment was not approved. Please check the reason below.</small>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Payment Section (APPROVED or IN_PROGRESS) -->
+                            <div th:if="${assignment.status.name() == 'APPROVED' or assignment.status.name() == 'IN_PROGRESS'}"
+                                 class="payment-section">
+                                <h6 class="mb-3">
+                                    <i class="bi bi-credit-card me-2"></i>Payment Status
+                                </h6>
+
+                                <div th:if="${assignment.payment != null}">
+
+                                    <!-- Payment Completed -->
+                                    <div th:if="${assignment.payment.status.name() == 'COMPLETED'}"
+                                         class="payment-status payment-completed">
+                                        <div class="d-flex align-items-center">
+                                            <i class="bi bi-check-circle-fill me-2" style="font-size: 1.5rem;"></i>
+                                            <div>
+                                                <strong>Payment Completed!</strong>
+                                                <p class="mb-0 mt-1">
+                                                    <small>✓ Payment verified and confirmed. Your assignment is now in progress.</small>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Payment Pending -->
+                                    <div th:if="${assignment.payment.status.name() == 'PENDING'}">
+                                        <div class="payment-status payment-pending mb-3">
+                                            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                                            <strong>Payment Pending</strong>
+                                            <p class="mb-0 mt-2">
+                                                <small>Please complete your payment to start processing your assignment.</small>
+                                            </p>
+                                        </div>
+
+                                        <a th:href="@{/payment/pay/{token}(token=${assignment.payment.paymentToken})}"
+                                           class="payment-btn">
+                                            <i class="bi bi-credit-card-2-front me-2"></i>
+                                            Make Payment Now
+                                        </a>
+                                    </div>
+
+                                    <!-- Payment Failed -->
+                                    <div th:if="${assignment.payment.status.name() == 'FAILED'}"
+                                         class="payment-status mb-3"
+                                         style="background: #f8d7da; border-left-color: #dc3545; color: #721c24;">
+                                        <i class="bi bi-x-circle-fill me-2"></i>
+                                        <strong>Payment Failed</strong>
+                                        <p class="mb-0 mt-2">
+                                            <small>Your previous payment attempt failed. Please try again.</small>
+                                        </p>
+                                    </div>
+                                    <a th:if="${assignment.payment.status.name() == 'FAILED'}"
+                                       th:href="@{/payment/pay/{token}(token=${assignment.payment.paymentToken})}"
+                                       class="payment-btn">
+                                        <i class="bi bi-arrow-clockwise me-2"></i>
+                                        Retry Payment
+                                    </a>
+
+                                    <!-- Payment Processing -->
+                                    <div th:if="${assignment.payment.status.name() == 'PROCESSING'}"
+                                         class="payment-status"
+                                         style="background: #d1ecf1; border-left-color: #17a2b8; color: #0c5460;">
+                                        <i class="bi bi-hourglass-split me-2"></i>
+                                        <strong>Payment Processing</strong>
+                                        <p class="mb-0 mt-2">
+                                            <small>Your payment is being verified. You'll be notified once confirmed.</small>
+                                        </p>
+                                    </div>
+
+                                    <!-- Payment Cancelled -->
+                                    <div th:if="${assignment.payment.status.name() == 'CANCELLED'}"
+                                         class="payment-status mb-3"
+                                         style="background: #f8d7da; border-left-color: #dc3545; color: #721c24;">
+                                        <i class="bi bi-x-circle-fill me-2"></i>
+                                        <strong>Payment Cancelled</strong>
+                                        <p class="mb-0 mt-2">
+                                            <small>You cancelled the payment. Click below to try again.</small>
+                                        </p>
+                                    </div>
+                                    <a th:if="${assignment.payment.status.name() == 'CANCELLED'}"
+                                       th:href="@{/payment/pay/{token}(token=${assignment.payment.paymentToken})}"
+                                       class="payment-btn">
+                                        <i class="bi bi-credit-card-2-front me-2"></i>
+                                        Make Payment Now
+                                    </a>
+                                </div>
+
+                                <!-- No payment record - Show simple payment button -->
+                                <div th:if="${assignment.payment == null}">
+                                    <div class="payment-status payment-pending mb-3">
+                                        <i class="bi bi-credit-card-2-front me-2"></i>
+                                        <strong>Ready for Payment</strong>
+                                        <p class="mb-0 mt-2">
+                                            <small>Your assignment has been approved. Click below to proceed with payment.</small>
+                                        </p>
+                                    </div>
+
+                                    <a th:href="@{/payment/checkout?assignmentId={id}(id=${assignment.id})}"
+                                       class="payment-btn">
+                                        <i class="bi bi-cash-coin me-2"></i>
+                                        Click to Pay
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- PAID Badge (for IN_PROGRESS, DELIVERED, COMPLETED) -->
+                            <div th:if="${assignment.status.name() == 'IN_PROGRESS' or
+                                          assignment.status.name() == 'DELIVERED' or
+                                          assignment.status.name() == 'COMPLETED'}"
+                                 class="paid-badge">
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-check-circle-fill me-2" style="font-size: 1.5rem; color: #28a745;"></i>
+                                    <div>
+                                        <strong style="color: #28a745;">✓ PAID</strong>
+                                        <p class="mb-0 mt-1">
+                                            <small>Payment verified and confirmed</small>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Rejection Reason -->
+                            <div th:if="${assignment.status.name() == 'REJECTED' and assignment.adminNotes}" class="rejection-notice">
+                                <strong><i class="bi bi-x-circle me-2"></i>Rejection Reason:</strong>
+                                <p class="mb-0 mt-2" th:text="${assignment.adminNotes}">Admin notes</p>
+                            </div>
+
+                            <!-- Revision Counter -->
+                            <div th:if="${assignment.status.name() == 'DELIVERED' or assignment.status.name() == 'REVISION_REQUESTED'}"
+                                 class="revision-counter">
+                                <i class="bi bi-info-circle me-2"></i>
+                                <strong>Revisions:</strong>
+                                <span th:text="${assignment.revisionsUsed != null ? assignment.revisionsUsed : 0}"></span> used /
+                                <span th:text="${assignment.maxRevisions != null ? assignment.maxRevisions : 2}"></span> available
+
+                                <span th:if="${assignment.revisionsUsed >= assignment.maxRevisions}" class="text-danger ms-2">
+                                    <i class="bi bi-exclamation-circle"></i> No revisions remaining
+                                </span>
+                                <span th:if="${assignment.revisionsUsed < assignment.maxRevisions}" class="text-success ms-2">
+                                    <i class="bi bi-check-circle"></i>
+                                    <span th:text="${assignment.maxRevisions - assignment.revisionsUsed}"></span> revisions remaining
+                                </span>
+                            </div>
+
+                            <!-- Revision History -->
+                            <div th:if="${assignment.revisionRequests != null and !assignment.revisionRequests.empty}"
+                                 class="revision-history mt-3">
+                                <h6 class="mb-3"><i class="bi bi-clock-history me-2"></i>Revision History</h6>
+                                <div th:each="revision, revisionStat : ${assignment.revisionRequests}" class="revision-item">
+                                    <div class="d-flex justify-content-between">
+                                        <strong>Revision Request #<span th:text="${revisionStat.count}"></span></strong>
+                                        <small class="text-muted" th:text="${#temporals.format(revision.requestedAt, 'MMM dd, yyyy HH:mm')}"></small>
+                                    </div>
+                                    <p class="mb-1 mt-2"><strong>Reason:</strong></p>
+                                    <p class="text-muted mb-0" th:text="${revision.reason}"></p>
+                                    <span th:if="${revision.status.name() == 'PENDING'}" class="badge bg-warning mt-2">Pending Review</span>
+                                    <span th:if="${revision.status.name() == 'IN_PROGRESS'}" class="badge bg-info mt-2">Being Revised</span>
+                                    <span th:if="${revision.status.name() == 'COMPLETED'}" class="badge bg-success mt-2">Completed</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="col-md-4 text-end">
+                            <!-- Download Solution -->
+                            <a th:if="${assignment.status.name() == 'DELIVERED' and assignment.solutionFiles != null}"
+                               th:href="@{/assignments/{id}/download-solution(id=${assignment.id})}"
+                               class="btn btn-success btn-sm w-100 mb-2">
+                                <i class="bi bi-download"></i> Download Solution
+                            </a>
+
+                            <!-- Request Revision Button -->
+                            <button th:if="${assignment.status.name() == 'DELIVERED' and
+                                               (assignment.revisionsUsed == null or assignment.revisionsUsed < assignment.maxRevisions)}"
+                                    type="button"
+                                    class="btn btn-revision btn-sm w-100"
+                                    data-bs-toggle="modal"
+                                    th:data-bs-target="'#revisionModal' + ${assignment.id}">
+                                <i class="bi bi-arrow-repeat"></i> Request Revision
+                            </button>
+
+                            <!-- Revision Exhausted Message -->
+                            <div th:if="${assignment.status.name() == 'DELIVERED' and assignment.revisionsUsed >= assignment.maxRevisions}"
+                                 class="alert alert-warning p-2 mb-0 mt-2" role="alert">
+                                <small><i class="bi bi-exclamation-triangle"></i> No revisions remaining</small>
+                            </div>
+
+                            <!-- Revision in Progress Message -->
+                            <div th:if="${assignment.status.name() == 'REVISION_REQUESTED'}"
+                                 class="alert alert-info p-2 mb-0 mt-2" role="alert">
+                                <small><i class="bi bi-hourglass-split"></i> Revision in progress...</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Revision Request Modal -->
+            <div class="modal fade" th:id="'revisionModal' + ${assignment.id}" tabindex="-1">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">
+                                <i class="bi bi-arrow-repeat me-2"></i>Request Revision
+                            </h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                        </div>
+                        <form th:action="@{/assignments/{id}/request-revision(id=${assignment.id})}" method="post">
+                            <div class="modal-body">
+                                <div class="alert alert-info">
+                                    <i class="bi bi-info-circle me-2"></i>
+                                    You have <strong th:text="${assignment.maxRevisions - (assignment.revisionsUsed != null ? assignment.revisionsUsed : 0)}"></strong>
+                                    revision(s) remaining for this assignment.
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="revisionReason" class="form-label">
+                                        <strong>What changes would you like?</strong>
+                                    </label>
+                                    <textarea class="form-control"
+                                              name="reason"
+                                              id="revisionReason"
+                                              rows="5"
+                                              required
+                                              placeholder="Please describe in detail what needs to be revised or corrected..."></textarea>
+                                    <div class="form-text">
+                                        Be specific about what needs to be changed for faster processing.
+                                    </div>
+                                </div>
+
+                                <div class="alert alert-warning">
+                                    <i class="bi bi-exclamation-triangle me-2"></i>
+                                    <strong>Note:</strong> Once submitted, the admin will review your request and work on the revisions.
+                                    You'll be notified via email when the revised solution is ready.
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                                    Cancel
+                                </button>
+                                <button type="submit" class="btn btn-revision">
+                                    <i class="bi bi-send"></i> Submit Request
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Empty State -->
+    <div th:if="${assignments == null or assignments.empty}" class="text-center py-5">
+        <i class="bi bi-inbox display-1 text-muted mb-3"></i>
+        <h3>No Assignments Yet</h3>
+        <p class="text-muted">You haven't submitted any assignments yet.</p>
+        <a th:href="@{/assignments/create}" class="btn btn-primary">
+            <i class="bi bi-plus-lg"></i> Submit New Assignment
+        </a>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

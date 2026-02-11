@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment Service - Professional IT & QS Assignment Help</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    /* Navigation Styles */
+    nav.navbar {
+      transition: all 0.5s ease;
+      padding: 10px 0;
+    }
+
+    nav.navbar.scrolled {
+      background-color: #212529 !important;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar-brand {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff !important;
+    }
+
+    .nav-link {
+      color: #fff !important;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .nav-link:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 5px;
+    }
+
+    .started{
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      letter-spacing: 2px;
+      background: #fbf9f9;
+      color: #212211;
+      padding: 14px 25px;
+      font-size: 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      border: 0;
+      outline: 0;
+      display: inline-flex;
+      align-items:center;
+      justify-content: center;
+
+    }
+
+    .started:hover {
+      background: #f0f0f0;
+      transform: translateY(-2px);
+      color: #212529;
+    }
+
+    .fancy-btn {
+      position: relative;
+      gap: 10px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff;
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+      transition: all 0.4s ease;
+      overflow: hidden;
+    }
+
+    .fancy-btn i {
+      font-size: 18px;
+      transition: transform 0.4s ease;
+    }
+
+    .fancy-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+              120deg,
+              transparent,
+              rgba(255, 255, 255, 0.3),
+              transparent
+      );
+      transform: translateX(-100%);
+      transition: transform 0.6s ease;
+    }
+
+    .fancy-btn:hover::before {
+      transform: translateX(100%);
+    }
+
+    .fancy-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 15px 35px rgba(102, 126, 234, 0.6);
+    }
+
+    .fancy-btn:hover i {
+      transform: translateX(6px);
+    }
+
+
+    .btn-auth {
+      background: #fff;
+      color: #212529;
+      padding: 8px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      margin-left: 10px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-auth:hover {
+      background: #f0f0f0;
+      transform: translateY(-2px);
+      color: #212529;
+    }
+
+    .btn-register {
+      background: #667eea;
+      color: #fff;
+    }
+
+    .btn-register:hover {
+      background: #764ba2;
+      color: #fff;
+    }
+
+    /* Hero Section */
+    .hero {
+      width: 100%;
+      min-height: 100vh;
+      background: linear-gradient(rgba(8, 0, 58, 0.7), rgba(8, 0, 58, 0.7)),
+      url('/images/hero.png');
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero-text {
+      max-width: 800px;
+      padding: 0 20px;
+    }
+
+    .hero-text h1 {
+      font-size: 60px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero-text p {
+      max-width: 700px;
+      margin: 10px auto 30px;
+      line-height: 1.6;
+      font-size: 18px;
+    }
+
+    /* Title Component */
+    .title {
+      text-align: center;
+      color: #212EA0;
+      font-size: 15px;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin: 70px 0 30px;
+    }
+
+    .title h2 {
+      font-size: 32px;
+      color: #000F38;
+      margin-top: 5px;
+      text-transform: none;
+    }
+
+    /* Programs Section */
+    .programs {
+      margin: 80px auto;
+      width: 90%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .program {
+      flex-basis: 31%;
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+
+    .program img {
+      width: 100%;
+      border-radius: 10px;
+      display: block;
+      height: 300px;
+      object-fit: cover;
+    }
+
+    .caption {
+      border-radius: 10px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      right: 0;
+      background: rgba(0, 15, 152, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: #fff;
+      cursor: pointer;
+      opacity: 0;
+      padding-top: 70%;
+      transition: 0.4s;
+    }
+
+    .caption img {
+      width: 60px;
+      margin-bottom: 10px;
+      height: auto;
+    }
+
+    .caption p {
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    .program:hover .caption {
+      opacity: 1;
+      padding-top: 0;
+    }
+
+    /* Assignment Cards */
+    .assignment-card {
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 1px solid #dee2e6;
+      border-radius: 0.5rem;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .assignment-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Step Cards */
+    .step-card {
+      border: none;
+      text-align: center;
+      padding: 2rem 1rem;
+      background: #fff;
+      transition: all 0.3s ease;
+    }
+
+    .step-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .step-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Testimonials Section */
+    .testimonials-section {
+      padding: 80px 0;
+      background: #f8f9fa;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title p {
+      color: #667eea;
+      font-size: 15px;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-title h2 {
+      font-size: 36px;
+      font-weight: 700;
+      color: #212529;
+    }
+
+    .testimonials-container {
+      position: relative;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 80px;
+    }
+
+    .testimonial-slider {
+      overflow: hidden;
+    }
+
+    .slider-wrapper {
+      display: flex;
+      transition: transform 0.5s ease;
+    }
+
+    .testimonial-slide {
+      min-width: 100%;
+      flex-shrink: 0;
+      padding: 0 15px;
+    }
+
+    .testimonial-card {
+      background: #fff;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .testimonial-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .testimonial-avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      margin-right: 20px;
+      object-fit: cover;
+      border: 4px solid #667eea;
+    }
+
+    .testimonial-info h3 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #667eea;
+      margin-bottom: 5px;
+    }
+
+    .testimonial-info .rating {
+      color: #ffc107;
+      font-size: 16px;
+    }
+
+    .testimonial-text {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #555;
+      font-style: italic;
+    }
+
+    .testimonial-date {
+      font-size: 14px;
+      color: #999;
+      margin-top: 15px;
+    }
+
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #667eea;
+      color: #fff;
+      border: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      z-index: 100;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .slider-btn:hover {
+      background: #764ba2;
+      transform: translateY(-50%) scale(1.1);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+
+    .slider-btn.prev {
+      left: 10px;
+    }
+
+    .slider-btn.next {
+      right: 10px;
+    }
+
+    .average-rating {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 18px;
+      color: #667eea;
+      font-weight: 600;
+    }
+
+    .average-rating .stars {
+      color: #ffc107;
+      font-size: 24px;
+      margin: 0 10px;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      padding: 80px 0;
+      background: #f8f9fa; /* Changed from #fff to light gray */
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title p {
+      color: #667eea;
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+    }
+
+    .section-title h2 {
+      font-size: 36px;
+      font-weight: 700;
+      color: #212529;
+      margin: 0;
+    }
+
+    .contact-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .contact-info {
+      background: #ffffff; /* Changed to white */
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); /* Added subtle shadow */
+    }
+
+    .contact-info h3 {
+      font-size: 24px;
+      color: #667eea;
+      margin-bottom: 20px;
+      display: block; /* Remove flex to remove icon */
+      font-weight: 600;
+    }
+
+    .contact-info h3 i {
+      display: none; /* Hide the icon */
+    }
+
+    .contact-info p {
+      font-size: 15px;
+      color: #6c757d; /* Lighter gray */
+      margin-bottom: 30px;
+      line-height: 1.8;
+    }
+
+    .contact-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .contact-list li {
+      display: block; /* Changed from flex */
+      margin: 15px 0;
+      font-size: 15px;
+      color: #495057;
+      padding-left: 0; /* Remove icon space */
+    }
+
+    .contact-list li i {
+      display: none; /* Hide all icons */
+    }
+
+    .contact-form {
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .contact-form label {
+      font-weight: 600;
+      color: #212529;
+      margin-bottom: 8px;
+      display: block;
+      font-size: 15px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: border-color 0.3s;
+      background: #f8f9fa; /* Light gray background for inputs */
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: #667eea;
+      background: #ffffff; /* White on focus */
+    }
+
+    .contact-form textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .submit-btn {
+      background: #667eea;
+      color: #fff;
+      padding: 14px 40px;
+      border: none;
+      border-radius: 8px; /* Changed from 30px to 8px for less rounded */
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: auto; /* Not full width */
+    }
+
+    .submit-btn:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .form-message {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 8px;
+      display: none;
+      font-weight: 500;
+      text-align: center;
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    .form-message.success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+      display: block;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Footer */
+    footer {
+      background: #212529;
+      color: #fff;
+      padding: 40px 0;
+      text-align: center;
+    }
+
+    footer p {
+      margin: 5px 0;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .hero-text h1 {
+        font-size: 40px;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .testimonials-container {
+        padding: 0 40px;
+      }
+
+      .programs {
+        flex-direction: column;
+      }
+
+      .program {
+        width: 100%;
+        margin-bottom: 30px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding: 20px;
+      }
+
+      .hero-text h1 {
+        font-size: 30px;
+      }
+
+      .hero-text p {
+        font-size: 16px;
+      }
+
+      .section-title h2 {
+        font-size: 28px;
+      }
+
+      .testimonials-container {
+        padding: 0 20px;
+      }
+
+      .slider-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+      }
+
+      .slider-btn.prev {
+        left: 10px;
+      }
+
+      .slider-btn.next {
+        right: 10px;
+      }
+
+      .title h2 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <i class="bi bi-journal-text"></i> Assignment Service
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link active" href="#hero">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#services">Services</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#how-it-works">How It Works</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#testimonials">Testimonials</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#contact">Contact</a>
+        </li>
+      </ul>
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="btn-auth" href="/login">Login</a>
+        </li>
+        <li class="nav-item">
+          <a class="btn-auth btn-register" href="/register">Register</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="hero">
+  <div class="hero-text">
+    <h1>Professional Assignment Help for IT & QS Students</h1>
+    <p>We are committed to providing top-quality assignment assistance and helping students achieve academic excellence. Our experienced team specializes in IT programming and Quantity Surveying projects, ensuring timely delivery and exceptional results.</p>
+    <a href="/register" class="started fancy-btn">
+      Get Started Today
+      <i class="bi bi-chevron-right"></i>
+    </a>
+
+  </div>
+</section>
+
+<!-- Programs Section -->
+<div class="title" id="programs">
+  <p>Our Services</p>
+  <h2>What We Offer</h2>
+</div>
+
+<section class="programs container">
+  <div class="program">
+    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80" alt="IT Assignments">
+    <div class="caption">
+      <img src="https://img.icons8.com/ios-filled/50/ffffff/laptop.png" alt="IT Icon">
+      <p>IT Assignments</p>
+    </div>
+  </div>
+  <div class="program">
+    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80" alt="Quantity Surveying">
+    <div class="caption">
+      <img src="https://img.icons8.com/ios-filled/50/ffffff/calculator.png" alt="QS Icon">
+      <p>QS Assignments</p>
+    </div>
+  </div>
+  <div class="program">
+    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80" alt="Expert Support">
+    <div class="caption">
+      <img src="https://img.icons8.com/ios-filled/50/ffffff/online-support.png" alt="Support Icon">
+      <p>24/7 Support</p>
+    </div>
+  </div>
+</section>
+
+<!-- Services Section -->
+<section class="py-5" id="services">
+  <div class="container">
+    <div class="row text-center mb-5">
+      <div class="col">
+        <h2 class="display-5 fw-bold">Our Specialized Services</h2>
+        <p class="lead text-muted">Expert help in two main academic areas</p>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="card assignment-card">
+          <div class="card-body text-center p-4">
+            <i class="bi bi-laptop display-4 text-primary mb-3"></i>
+            <h3 class="card-title">IT Assignments</h3>
+            <p class="card-text">
+              From programming challenges to complex software projects, we provide
+              comprehensive assistance across all IT disciplines. Our experts ensure
+              your code is clean, efficient, and well-documented.
+            </p>
+            <ul class="list-unstyled text-start">
+              <li><i class="bi bi-check-circle text-success"></i> Java, Python, C++, JavaScript</li>
+              <li><i class="bi bi-check-circle text-success"></i> Web Development (HTML, CSS, React)</li>
+              <li><i class="bi bi-check-circle text-success"></i> Database Design & SQL</li>
+              <li><i class="bi bi-check-circle text-success"></i> Mobile App Development</li>
+              <li><i class="bi bi-check-circle text-success"></i> Data Structures & Algorithms</li>
+              <li><i class="bi bi-check-circle text-success"></i> Software Engineering Projects</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card assignment-card">
+          <div class="card-body text-center p-4">
+            <i class="bi bi-calculator display-4 text-success mb-3"></i>
+            <h3 class="card-title">Quantity Surveying Assignments</h3>
+            <p class="card-text">
+              Professional assistance with construction cost management, project planning,
+              and all aspects of quantity surveying. Get accurate calculations and
+              detailed reports that meet industry standards.
+            </p>
+            <ul class="list-unstyled text-start">
+              <li><i class="bi bi-check-circle text-success"></i> Cost Estimation & Budgeting</li>
+              <li><i class="bi bi-check-circle text-success"></i> Construction Management</li>
+              <li><i class="bi bi-check-circle text-success"></i> Project Planning & Scheduling</li>
+              <li><i class="bi bi-check-circle text-success"></i> Quantity Take-off & Measurement</li>
+              <li><i class="bi bi-check-circle text-success"></i> Contract Administration</li>
+              <li><i class="bi bi-check-circle text-success"></i> Bill of Quantities (BOQ)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section class="py-5 bg-light" id="how-it-works">
+  <div class="container">
+    <div class="row text-center mb-5">
+      <div class="col">
+        <h2 class="display-5 fw-bold">How It Works</h2>
+        <p class="lead text-muted">Simple steps to get your assignment done</p>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-3 text-center">
+        <div class="card step-card">
+          <div class="step-icon bg-primary text-white">
+            <i class="bi bi-person-plus display-6"></i>
+          </div>
+          <h4>1. Register Account</h4>
+          <p class="text-muted">Create your free account in minutes. Provide basic information and you're ready to start.</p>
+        </div>
+      </div>
+      <div class="col-md-3 text-center">
+        <div class="card step-card">
+          <div class="step-icon bg-success text-white">
+            <i class="bi bi-journal-text display-6"></i>
+          </div>
+          <h4>2. Submit Details</h4>
+          <p class="text-muted">Share your assignment requirements, deadline, and any specific instructions or files.</p>
+        </div>
+      </div>
+      <div class="col-md-3 text-center">
+        <div class="card step-card">
+          <div class="step-icon bg-warning text-white">
+            <i class="bi bi-check-circle display-6"></i>
+          </div>
+          <h4>3. Get Quote & Approve</h4>
+          <p class="text-muted">Receive a fair quote based on your requirements. Review and approve to proceed.</p>
+        </div>
+      </div>
+      <div class="col-md-3 text-center">
+        <div class="card step-card">
+          <div class="step-icon bg-info text-white">
+            <i class="bi bi-credit-card display-6"></i>
+          </div>
+          <h4>4. Pay & Receive</h4>
+          <p class="text-muted">Complete secure payment and our experts start working. Get your completed assignment on time.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials-section" id="testimonials">
+  <div class="container">
+    <div class="section-title">
+      <p>What Our Clients Say</p>
+      <h2>Student Testimonials</h2>
+    </div>
+
+    <div class="testimonials-container">
+      <button class="slider-btn prev" id="prevBtn">
+        <i class="bi bi-chevron-left"></i>
+      </button>
+      <button class="slider-btn next" id="nextBtn">
+        <i class="bi bi-chevron-right"></i>
+      </button>
+
+      <div class="testimonial-slider">
+        <div class="slider-wrapper" id="sliderWrapper">
+          <!-- Testimonials will be dynamically loaded here -->
+          <div th:if="${pastFeedbacks != null and !pastFeedbacks.isEmpty()}" th:remove="tag">
+            <div th:each="feedback : ${pastFeedbacks}" class="testimonial-slide">
+              <div class="testimonial-card">
+                <div class="testimonial-header">
+                  <img src="https://ui-avatars.com/api/?name=${feedback.user.firstName}+${feedback.user.lastName}&background=667eea&color=fff&size=70"
+                       alt="User Avatar"
+                       class="testimonial-avatar"
+                       th:src="'https://ui-avatars.com/api/?name=' + ${feedback.user.fullName} + '&background=667eea&color=fff&size=70'">
+                  <div class="testimonial-info">
+                    <h3 th:text="${feedback.user.fullName}">Student Name</h3>
+                    <div class="rating">
+                      <span th:each="i : ${#numbers.sequence(1, feedback.rating)}">★</span>
+                      <span th:if="${feedback.rating < 5}" th:each="i : ${#numbers.sequence(1, 5 - feedback.rating)}">☆</span>
+                    </div>
+                  </div>
+                </div>
+                <p class="testimonial-text" th:text="${feedback.message}">
+                  Feedback message will appear here
+                </p>
+                <p class="testimonial-date" th:text="${#temporals.format(feedback.createdAt, 'MMM dd, yyyy')}">
+                  Date
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Default testimonials if no database feedbacks -->
+          <div th:if="${pastFeedbacks == null or pastFeedbacks.isEmpty()}" th:remove="tag">
+            <div class="testimonial-slide">
+              <div class="testimonial-card">
+                <div class="testimonial-header">
+                  <img src="https://ui-avatars.com/api/?name=Sarah+Johnson&background=667eea&color=fff&size=70"
+                       alt="Sarah Johnson"
+                       class="testimonial-avatar">
+                  <div class="testimonial-info">
+                    <h3>Sarah Johnson</h3>
+                    <div class="rating">★★★★★</div>
+                  </div>
+                </div>
+                <p class="testimonial-text">
+                  "Excellent service! They helped me with my Java programming assignment and delivered it before the deadline.
+                  The code was well-structured and thoroughly commented. Highly recommend for any IT student!"
+                </p>
+                <p class="testimonial-date">Dec 20, 2024</p>
+              </div>
+            </div>
+
+            <div class="testimonial-slide">
+              <div class="testimonial-card">
+                <div class="testimonial-header">
+                  <img src="https://ui-avatars.com/api/?name=Michael+Chen&background=667eea&color=fff&size=70"
+                       alt="Michael Chen"
+                       class="testimonial-avatar">
+                  <div class="testimonial-info">
+                    <h3>Michael Chen</h3>
+                    <div class="rating">★★★★★</div>
+                  </div>
+                </div>
+                <p class="testimonial-text">
+                  "Got help with my quantity surveying cost estimation project. The calculations were accurate and the report
+                  was professionally formatted. They really understand construction management!"
+                </p>
+                <p class="testimonial-date">Dec 18, 2024</p>
+              </div>
+            </div>
+
+            <div class="testimonial-slide">
+              <div class="testimonial-card">
+                <div class="testimonial-header">
+                  <img src="https://ui-avatars.com/api/?name=Emma+Williams&background=667eea&color=fff&size=70"
+                       alt="Emma Williams"
+                       class="testimonial-avatar">
+                  <div class="testimonial-info">
+                    <h3>Emma Williams</h3>
+                    <div class="rating">★★★★★</div>
+                  </div>
+                </div>
+                <p class="testimonial-text">
+                  "Amazing experience! The team was very responsive and made revisions based on my feedback.
+                  My web development project scored an A+. Will definitely use their services again!"
+                </p>
+                <p class="testimonial-date">Dec 15, 2024</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="average-rating" th:if="${averageRating != null and averageRating > 0}">
+        Average Rating:
+        <span class="stars" th:text="${#numbers.formatDecimal(averageRating, 1, 1)}">4.8</span>
+        / 5.0
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section" id="contact">
+  <div class="contact-container">
+    <div class="section-title">
+      <p>GET IN TOUCH</p>
+      <h2>Contact Us</h2>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Send us a message</h3>
+        <p>
+          Have questions about our services or need help with your assignment?
+          Feel free to reach out to us. We're available 24/7 to assist you with
+          your IT and Quantity Surveying assignments. Our team is committed to
+          providing quick responses and quality support.
+        </p>
+        <ul class="contact-list">
+          <li>assignmentservice.net@gmail.com</li>
+          <li>+94 788 769 570</li>
+          <li>Available Worldwide - Remote Services</li>
+          <li>24/7 Customer Support</li>
+        </ul>
+      </div>
+
+      <div class="contact-form">
+        <form id="contactForm">
+          <label>Your Name</label>
+          <input type="text" name="name" id="name" placeholder="Enter your full name" required>
+
+          <label>Email Address</label>
+          <input type="email" name="email" id="email" placeholder="Enter your email" required>
+
+          <label>Phone Number</label>
+          <input type="tel" name="phone" id="phone" placeholder="Enter your phone number" required>
+
+          <label>Your Message</label>
+          <textarea name="message" id="message" placeholder="Tell us about your assignment or ask any questions..." required></textarea>
+
+          <button type="submit" class="submit-btn" id="submitBtn">
+            Send Message
+          </button>
+
+          <div id="formMessage" class="form-message"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="modern-footer">
+  <div class="footer-container">
+    <!-- Main Footer Content -->
+    <div class="footer-main">
+      <!-- Company Info Section -->
+      <div class="footer-column">
+        <div class="footer-logo">
+          <h3>Assignment Service</h3>
+        </div>
+        <p class="footer-description">
+          Professional IT & Quantity Surveying assignment help. We deliver quality solutions tailored to your academic needs.
+        </p>
+        <div class="footer-social">
+          <a href="#" class="social-link" aria-label="Facebook">
+            <i class="bi bi-facebook"></i>
+          </a>
+          <a href="#" class="social-link" aria-label="Twitter">
+            <i class="bi bi-twitter-x"></i>
+          </a>
+          <a href="#" class="social-link" aria-label="LinkedIn">
+            <i class="bi bi-linkedin"></i>
+          </a>
+          <a href="#" class="social-link" aria-label="Instagram">
+            <i class="bi bi-instagram"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Links Section -->
+      <div class="footer-column">
+        <h4 class="footer-title">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About Us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="/feedback/all">Testimonials</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Services Section -->
+      <div class="footer-column">
+        <h4 class="footer-title">Our Services</h4>
+        <ul class="footer-links">
+          <li><a href="#services">IT Assignments</a></li>
+          <li><a href="#services">Quantity Surveying</a></li>
+          <li><a href="#services">Programming Help</a></li>
+          <li><a href="#services">Cost Estimation</a></li>
+          <li><a href="#services">Project Support</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info Section -->
+      <div class="footer-column">
+        <h4 class="footer-title">Get In Touch</h4>
+        <ul class="footer-contact">
+          <!-- WhatsApp -->
+          <li>
+            <a href="https://wa.me/94788769570" class="contact-item whatsapp" target="_blank">
+              <div class="contact-icon whatsapp-icon">
+                <i class="bi bi-whatsapp"></i>
+              </div>
+              <div class="contact-details">
+                <span class="contact-label">WhatsApp</span>
+                <span class="contact-value">+94 788 769 570</span>
+              </div>
+            </a>
+          </li>
+
+          <!-- Phone -->
+          <li>
+            <a href="tel:+94788769570" class="contact-item">
+              <div class="contact-icon phone-icon">
+                <i class="bi bi-phone"></i>
+              </div>
+              <div class="contact-details">
+                <span class="contact-label">Phone</span>
+                <span class="contact-value">+94 788 769 570</span>
+              </div>
+            </a>
+          </li>
+
+          <!-- Email -->
+          <li>
+            <a href="/cdn-cgi/l/email-protection#8efdfbfefee1fcfaceeffdfde7e9e0e3ebe0fafdebfcf8e7edeba0ede1e3" class="contact-item">
+              <div class="contact-icon email-icon">
+                <i class="bi bi-envelope"></i>
+              </div>
+              <div class="contact-details">
+                <span class="contact-label">Email</span>
+                <span class="contact-value"><span class="__cf_email__" data-cfemail="196a6c6969766b6d59786a6a707e77747c776d6a7c6b6f707a7c377a7674">assignmentservice.net@gmail.com</span></span>
+              </div>
+            </a>
+          </li>
+
+          <!-- Location (Optional) -->
+          <li>
+            <div class="contact-item">
+              <div class="contact-icon location-icon">
+                <i class="bi bi-geo-alt-fill"></i>
+
+              </div>
+              <div class="contact-details">
+                <span class="contact-label">Location</span>
+                <span class="contact-value">Available Worldwide</span>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <div class="footer-bottom-content">
+        <p class="copyright">
+          &copy; 2026 Assignment Service. All rights reserved.
+        </p>
+        <div class="footer-bottom-links">
+          <a href="/privacy-policy.html">Privacy Policy</a>
+          <a href="/terms-and-conditions.html">Terms & Conditions</a>
+          <a href="/return-policy.html">Return Policy</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/788769570" class="whatsapp-float" target="_blank" aria-label="Contact us on WhatsApp">
+    <i class="bi bi-whatsapp"></i>
+  </a>
+</footer>
+
+<style>
+  /* ===== MODERN FOOTER STYLES ===== */
+  .modern-footer {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #1e3c72 100%);
+    color: #ffffff;
+    padding: 60px 0 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .modern-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 50%, #667eea 100%);
+    background-size: 200% 100%;
+    animation: gradientShift 3s ease infinite;
+  }
+
+  @keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .footer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Main Footer Grid */
+  .footer-main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Footer Columns */
+  .footer-column {
+    animation: fadeInUp 0.6s ease-out;
+  }
+
+  .footer-column:nth-child(1) { animation-delay: 0.1s; }
+  .footer-column:nth-child(2) { animation-delay: 0.2s; }
+  .footer-column:nth-child(3) { animation-delay: 0.3s; }
+  .footer-column:nth-child(4) { animation-delay: 0.4s; }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Logo & Description */
+  .footer-logo h3 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    background: linear-gradient(135deg, #ffffff 0%, #a8c0ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .footer-description {
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+    margin-bottom: 20px;
+    font-size: 14px;
+  }
+
+  /* Social Links */
+  .footer-social {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .social-link {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+  }
+
+  .social-link:hover {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    transform: translateY(-3px) scale(1.1);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+  }
+
+  /* Footer Titles */
+  .footer-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 10px;
+  }
+
+  .footer-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    border-radius: 2px;
+  }
+
+  /* Footer Links */
+  .footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .footer-links li {
+    margin-bottom: 12px;
+  }
+
+  .footer-links a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    display: inline-block;
+    position: relative;
+  }
+
+  .footer-links a::before {
+    content: '→';
+    position: absolute;
+    left: -20px;
+    opacity: 0;
+    transition: all 0.3s ease;
+  }
+
+  .footer-links a:hover {
+    color: #ffffff;
+    padding-left: 20px;
+    transform: translateX(5px);
+  }
+
+  .footer-links a:hover::before {
+    opacity: 1;
+    left: 0;
+  }
+
+  /* Contact Items */
+  .footer-contact {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .footer-contact li {
+    margin-bottom: 15px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .contact-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(5px);
+    border-color: rgba(102, 126, 234, 0.5);
+  }
+
+  .contact-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+  }
+
+  .whatsapp-icon {
+    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+  }
+
+  .phone-icon {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+  }
+
+  .email-icon {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    box-shadow: 0 4px 15px rgba(240, 147, 251, 0.3);
+  }
+
+  .location-icon {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+  }
+
+  .contact-item:hover .contact-icon {
+    transform: scale(1.1) rotate(5deg);
+  }
+
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .contact-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.6);
+    font-weight: 600;
+  }
+
+  .contact-value {
+    font-size: 14px;
+    color: #ffffff;
+    font-weight: 500;
+  }
+
+  /* WhatsApp Special Styling */
+  .contact-item.whatsapp:hover {
+    background: rgba(37, 211, 102, 0.1);
+    border-color: #25D366;
+  }
+
+  /* Footer Bottom */
+  .footer-bottom {
+    padding: 25px 0;
+    margin-top: 40px;
+  }
+
+  .footer-bottom-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .copyright {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+    margin: 0;
+  }
+
+  .footer-bottom-links {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+  }
+
+  .footer-bottom-links a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease;
+  }
+
+  .footer-bottom-links a:hover {
+    color: #ffffff;
+  }
+
+  .footer-bottom-links .separator {
+    color: rgba(255, 255, 255, 0.3);
+  }
+
+  /* Floating WhatsApp Button */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 30px;
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+    z-index: 1000;
+    transition: all 0.3s ease;
+    animation: pulse 2s infinite;
+  }
+
+  .whatsapp-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 35px rgba(37, 211, 102, 0.6);
+  }
+
+  @keyframes pulse {
+    0%, 100% {
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+    }
+    50% {
+      box-shadow: 0 8px 35px rgba(37, 211, 102, 0.6);
+    }
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .modern-footer {
+      padding: 40px 0 0;
+    }
+
+    .footer-main {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    .footer-bottom-content {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .footer-bottom-links {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .whatsapp-float {
+      width: 50px;
+      height: 50px;
+      font-size: 25px;
+      bottom: 20px;
+      right: 20px;
+    }
+
+    .footer-logo h3 {
+      font-size: 24px;
+    }
+
+    .contact-item {
+      padding: 10px;
+    }
+
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      font-size: 18px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .footer-social {
+      justify-content: center;
+    }
+
+    .footer-title::after {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .footer-column {
+      text-align: center;
+    }
+
+    .footer-links a:hover::before {
+      display: none;
+    }
+
+    .footer-links a:hover {
+      padding-left: 0;
+    }
+  }
+</style>
+
+
+<!-- Bootstrap JS -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    const navbar = document.querySelector('.navbar');
+    if (window.scrollY > 50) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+
+  // Testimonial slider - Improved version
+  window.addEventListener('load', function() {
+    const sliderWrapper = document.getElementById('sliderWrapper');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+
+    if (!sliderWrapper || !nextBtn || !prevBtn) {
+      console.log('Slider elements not found');
+      return;
+    }
+
+    let currentSlide = 0;
+    let slides = [];
+
+    // Function to update slides array
+    function updateSlides() {
+      slides = document.querySelectorAll('.testimonial-slide');
+      console.log('Total slides found:', slides.length);
+      return slides.length;
+    }
+
+    // Initial update
+    const totalSlides = updateSlides();
+
+    if (totalSlides === 0) {
+      console.log('No slides found');
+      // Hide buttons if no slides
+      nextBtn.style.display = 'none';
+      prevBtn.style.display = 'none';
+      return;
+    }
+
+    function showSlide(index) {
+      const total = slides.length;
+      if (total === 0) return;
+
+      if (index >= total) {
+        currentSlide = 0;
+      } else if (index < 0) {
+        currentSlide = total - 1;
+      } else {
+        currentSlide = index;
+      }
+
+      sliderWrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+      console.log('Showing slide:', currentSlide);
+    }
+
+    nextBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      console.log('Next button clicked');
+      showSlide(currentSlide + 1);
+    });
+
+    prevBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      console.log('Prev button clicked');
+      showSlide(currentSlide - 1);
+    });
+
+    // Auto-slide every 5 seconds
+    setInterval(() => {
+      showSlide(currentSlide + 1);
+    }, 5000);
+
+    // Show initial slide
+    showSlide(0);
+  });
+
+  // Contact form submission
+  // Contact form submission - USING YOUR EMAIL SERVICE
+  document.getElementById('contactForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const submitBtn = document.getElementById('submitBtn');
+    const formMessage = document.getElementById('formMessage');
+
+    // Get form values
+    const formData = {
+      name: document.getElementById('name').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      message: document.getElementById('message').value.trim()
+    };
+
+    // Disable submit button
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+
+    // Show sending message
+    formMessage.textContent = 'Sending your message...';
+    formMessage.className = 'form-message';
+    formMessage.style.display = 'block';
+
+    console.log('Submitting contact form:', formData);
+
+    try {
+      // Submit to YOUR Spring Boot backend
+      const response = await fetch('/api/contact/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(formData)
+      });
+
+      console.log('Response status:', response.status);
+
+      const data = await response.json();
+      console.log('Response data:', data);
+
+      if (data.success) {
+        formMessage.textContent = "✓ " + (data.message || "Message sent successfully! We'll get back to you soon.");
+        formMessage.className = 'form-message success';
+
+        // Reset form
+        e.target.reset();
+
+        // Re-enable button with success state
+        submitBtn.textContent = 'Sent Successfully!';
+
+        // Reset button after 3 seconds
+        setTimeout(() => {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send Message';
+          formMessage.style.display = 'none';
+        }, 3000);
+      } else {
+        throw new Error(data.message || "Submission failed");
+      }
+    } catch (error) {
+      console.error('Form submission error:', error);
+      formMessage.textContent = "✗ " + (error.message || "Failed to send message. Please try again.");
+      formMessage.className = 'form-message';
+
+      // Re-enable button
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send Message';
+    }
+  });
+
+  // Smooth scrolling for navigation links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
